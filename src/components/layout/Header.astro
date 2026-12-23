@@ -1,0 +1,34 @@
+---
+import { Image } from "astro:assets";
+import logo from "../../assets/images/logoColor.png"
+
+const links = [
+    {texto: 'Sobre Nosotros', href: '/sobre-nosotros'},
+    {texto: 'Servicios', href: '/servicios'},
+    {texto: 'Clientes', href: '/clientes'},
+    {texto: 'Galeria de Proyectos', href: '/galeria-de-proyectos'}
+];  
+
+
+
+---
+
+<header class="shadow-sm sticky top-0 z-50 bg-white">
+    <div class="flex justify-between max-w-6xl mx-auto px-6 ">
+        <div>
+            <Image src={logo} alt="" class="w-32"/>
+        </div>
+        <nav class="flex gap-16 items-center">
+            {links.map((l) => (
+                <a href="{l.href" class="text-[#1A1A1A] font-medium hover:text-[#0081DD] transition duration-300 ">
+                    {l.texto}
+                </a>
+            ))}           
+        </nav>
+
+        <a href="" class="self-center flex items-center bg-[#0081DD] text-white px-6 py-2 rounded-3xl hover:-translate-y-0.5">
+            Contactanos
+        </a>
+
+    </div>
+</header>
