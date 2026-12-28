@@ -1,0 +1,14 @@
+---
+import { Image } from "astro:assets";
+const { imagen, titulo, texto, href } = Astro.props;
+---
+
+<a href={href} class="group flex flex-col lg:flex-row rounded-xl overflow-hidden bg-white transition duration-300 hover:-translate-y-2.5 hover:shadow-2xl">
+  <Image src={imagen} alt={titulo} class="w-full h-52 lg:w-60 lg:h-auto shrink-0 object-cover" />
+
+  <div class="flex flex-col justify-center gap-4 p-6 lg:p-7">
+    <h3 class="font-bold text-xl">{titulo}</h3>
+    <p class="text-sm text-gray-700">{texto}</p>
+    <span class="font-bold text-sm transition group-hover:text-jgr-blue">VER SERVICIO →</span>
+  </div>
+</a>

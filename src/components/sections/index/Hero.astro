@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import logo from "../../../assets/images/logoColor.png"
+
+import banner from "../../../assets/images/banner-inicio.webp";
+const { titulo, texto, imagen } = Astro.props;
+---
+
+<section class="grid lg:grid-cols-[3fr_2fr] min-h-150 bg-white">
+
+  <!-- Columna izquierda: foto con degradado hacia blanco -->
+  <div class="relative h-80 lg:h-auto">
+    <Image src={banner} alt="Equipo JGR en obra" class="absolute inset-0 w-full h-full object-cover" />
+    <!-- Degradado: transparente a la izquierda, blanco a la derecha -->
+    <div class="absolute inset-0 bg-linear-to-r from-transparent via-transparent to-white"></div>
+  </div>
+
+  <!-- Columna derecha: contenido centrado en vertical -->
+  <div class="flex items-center px-6 py-12 lg:px-16">
+    <div class="max-w-110">
+      <Image src={logo} alt="JGR Perú" class="w-28" />
+
+      <h1 class="mt-8 text-4xl lg:text-5xl font-extrabold leading-tight text-jgr-dark">
+        LO IMAGINAS, <span class="block text-[#0081DD]">LO HACEMOS.</span>
+      </h1>
+
+      <a href="/servicios-generales/"
+         class="inline-flex items-center gap-3 mt-10 bg-[#0081DD] text-white  border-l-black  text-sm font-bold tracking-widest
+                px-9 py-5 border-l-4  transition duration-300 hover:translate-x-0.5">
+        VER SERVICIOS <span aria-hidden="true">→</span>
+      </a>
+
+      <p class="mt-10 text-gray-400 leading-relaxed">
+        Diseño, construcción y mantenimiento para plantas industriales y locales comerciales.
+        Innovamos en cada proyecto para garantizar seguridad, calidad y cumplimiento de plazos.
+      </p>
+    </div>
+  </div>
+</section>

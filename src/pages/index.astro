@@ -1,9 +1,20 @@
 ---
-import Hero from "../components/sections/Hero.astro";
+import Clientes from "../components/sections/index/Clientes.astro";
+import Hero from "../components/sections/index/Hero.astro";
+import Mosaico from "../components/sections/index/Mosaico.astro";
+import NuestrosServicios from "../components/sections/index/NuestrosServicios.astro";
+import OtraslLineas from "../components/sections/index/OtraslLineas.astro";
+import ServiciosDestacados from "../components/sections/index/ServiciosDestacados.astro";
+import SuministrosVarios from "../components/sections/index/SuministrosVarios.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
 <BaseLayout>
 	<Hero />
-
+	<ServiciosDestacados />
+	<NuestrosServicios />
+	<OtraslLineas />
+	<Mosaico />
+	<SuministrosVarios />
+	<Clientes />
 </BaseLayout>

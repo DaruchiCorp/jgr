@@ -1,0 +1,124 @@
+---
+// src/components/sections/OtrasLineas.astro
+import Image from "astro/components/Image.astro";
+import civil from "../../../assets/images/civil.webp";
+import cerramiento from "../../../assets/images/cerramiento.png";
+import pintura from "../../../assets/images/pintura.webp";
+import servicios from "../../../assets/images/servicios.webp";
+import melamina from "../../../assets/images/melamina.webp";
+
+const lineas = [
+  { imagen: melamina, titulo: "Muebles de Melamina", texto: "Muebles altos, bajos, de exhibición, módulos de atención, mostradores, escritorios y armarios en melamina resistente.", href: "/mantenimiento-industrial/" },
+  { imagen: civil, titulo: "Obra Civil", texto: "Diseño, demolición, ampliación y remodelación en colegios, hospitales, comisarías, almacenes y baños públicos.", href: "/obras-civiles/" },
+  { imagen: cerramiento, titulo: "Estructuras Metálicas", texto: "Diseño y cálculo estructural para techos, cercos perimétricos, barandas, portones, rejas y módulos de esclusa.", href: "/estructuras/" },
+  { imagen: pintura, titulo: "Pintura Industrial", texto: "Pintado de veredas, sardineles y señalización peatonal.", href: "/pintura-industrial/" },
+    { imagen: servicios, titulo: "Servicios Generales", texto: "Suministro de equipos y materiales,climatización, gasfiteria, electricidad, pisos, cerrajeria, vidrios y jardinería.", href: "/pintura-industrial/" },
+];
+---
+
+<section class="bg-[#ECF3F9] py-16" data-carrusel>
+  <h2 class="text-center text-3xl font-extrabold text-[#0081DD] mb-8">Otras líneas de trabajo</h2>
+
+  <div class="max-w-275 mx-auto overflow-hidden">
+    <div
+      data-track
+      class="flex gap-6 overflow-x-auto pt-3 pb-6 cursor-grab select-none
+             scrollbar-none [&::-webkit-scrollbar]:hidden
+             [&.arrastrando]:cursor-grabbing [&.arrastrando_a]:pointer-events-none"
+    >
+      {lineas.map((l) => (
+        <a
+          href={l.href}
+          draggable="false"
+          data-card
+          class="shrink-0 w-80 lg:w- flex flex-col rounded-xl overflow-hidden bg-[#F4F6F8]
+                 transition duration-300 hover:-translate-y-2 hover:shadow-2xl hover:bg-white"
+        >
+          <Image src={l.imagen} alt={l.titulo} class="h-44 w-full object-cover" draggable="false" />
+          <div class="flex flex-col gap-3 p-6 flex-1">
+            <h3 class="text-lg font-extrabold">{l.titulo}</h3>
+            <p class="text-sm leading-relaxed text-gray-600">{l.texto}</p>
+            <span class="mt-auto pt-1 text-xs font-bold tracking-wide text-[#0081DD]">VER MÁS →</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+
+  <div data-dots class="flex justify-center gap-2 mt-2"></div>
+</section>
+
+<script>
+  // Funciona con todos los carruseles de la página
+  document.querySelectorAll<HTMLElement>("[data-carrusel]").forEach((root) => {
+    const track = root.querySelector<HTMLElement>("[data-track]")!;
+    const dots = root.querySelector<HTMLElement>("[data-dots]")!;
+    const cards = [...track.querySelectorAll<HTMLElement>("[data-card]")];
+    const CORTE = 0.35; // parte de la tarjeta izquierda que queda oculta
+
+    const posicion = (i: number) =>
+      Math.max(0, cards[i].offsetLeft - track.offsetLeft + (i > 0 ? cards[0].offsetWidth * CORTE : 0));
+
+    const masCercana = () => {
+      let mejor = 0, distancia = Infinity;
+      cards.forEach((_, i) => {
+        const d = Math.abs(posicion(i) - track.scrollLeft);
+        if (d < distancia) { distancia = d; mejor = i; }
+      });
+      return mejor;
+    };
+
+    const ir = (i: number, suave = true) => {
+      track.scrollTo({ left: posicion(i), behavior: suave ? "smooth" : "auto" });
+    };
+
+    // Bolitas
+    cards.forEach((_, i) => {
+      const b = document.createElement("button");
+      b.setAttribute("aria-label", `Ir a la tarjeta ${i + 1}`);
+      b.className = "w-2 h-2 rounded-full bg-gray-300 transition";
+      b.addEventListener("click", () => ir(i));
+      dots.appendChild(b);
+    });
+    const pintar = () => {
+      const activa = masCercana();
+      [...dots.children].forEach((b, i) => {
+        b.classList.toggle("bg-jgr-blue", i === activa);
+        b.classList.toggle("bg-gray-300", i !== activa);
+      });
+    };
+    track.addEventListener("scroll", () => requestAnimationFrame(pintar));
+
+    // Arrastrar con el mouse
+    let presionado = false, inicioX = 0, inicioScroll = 0, movio = false;
+    track.addEventListener("mousedown", (e) => {
+      presionado = true; movio = false;
+      inicioX = e.pageX; inicioScroll = track.scrollLeft;
+      e.preventDefault();
+    });
+    document.addEventListener("mousemove", (e) => {
+      if (!presionado) return;
+      const dx = e.pageX - inicioX;
+      if (Math.abs(dx) > 3) { movio = true; track.classList.add("arrastrando"); }
+      track.scrollLeft = inicioScroll - dx;
+    });
+    document.addEventListener("mouseup", () => {
+      if (!presionado) return;
+      presionado = false;
+      track.classList.remove("arrastrando");
+      if (movio) ir(masCercana());
+    });
+    // Si arrastró, que no abra el enlace al soltar
+    track.addEventListener("click", (e) => { if (movio) { e.preventDefault(); movio = false; } }, true);
+
+    // En celular, al soltar el dedo también se acomoda
+    let t: number;
+    track.addEventListener("touchend", () => {
+      clearTimeout(t);
+      t = window.setTimeout(() => ir(masCercana()), 120);
+    }, { passive: true });
+
+    ir(1, false); // empieza con la tarjeta izquierda cortada, como en el diseño
+    pintar();
+  });
+</script>

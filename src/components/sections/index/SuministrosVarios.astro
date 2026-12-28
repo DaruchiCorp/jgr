@@ -1,0 +1,25 @@
+---
+import { Image } from "astro:assets";
+
+import fotolumi from "../../../assets/images/fotolumi.webp";
+import loto from "../../../assets/images/loto.webp";
+import lockers from "../../../assets/images/lockers.webp";
+import murales from "../../../assets/images/murales.webp";
+import contenedores from "../../../assets/images/contenedores.webp";
+import laminas from "../../../assets/images/laminas.webp";
+---
+
+<section>
+    <div class="text-center my-13">
+        <h2 class="font-bold text-3xl italic">TE OFRECEMOS<span class="text-jgr-blue"> <br>SUMINISTROS VARIOS</span></h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8 px-6 lg:px-0 lg:max-w-275 mx-auto">
+        <Image src={fotolumi} alt="Luminarias" class="w-full h-auto hover:scale-90 transition duration-500"/>
+        <Image src={loto} alt="Bloqueo LOTO" class="w-full h-auto hover:scale-90 transition duration-500"/>
+        <Image src={lockers} alt="Lockers" class="w-full h-auto hover:scale-90 transition duration-500"/>
+
+        <Image src={murales} alt="Murales" class="w-full h-auto hover:scale-90 transition duration-500"/>
+        <Image src={contenedores} alt="Contenedores" class="w-full h-auto hover:scale-90 transition duration-500"/>
+        <Image src={laminas} alt="Láminas" class="w-full h-auto hover:scale-90 transition duration-500"/>
+    </div>
+</section>

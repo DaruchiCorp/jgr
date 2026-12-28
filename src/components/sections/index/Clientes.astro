@@ -1,0 +1,55 @@
+---
+// src/components/sections/Clientes.astro
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+const archivos = import.meta.glob<{ default: ImageMetadata }>(
+  "/src/assets/images/clientes/*.{png,jpg,jpeg,webp,svg}",
+  { eager: true }
+);
+
+const logos = Object.entries(archivos).map(([ruta, mod]) => ({
+  src: mod.default,
+  nombre: ruta.split("/").pop()!.replace(/\.\w+$/, "").replace(/-/g, " "),
+}));
+
+const fila = [...logos, ...logos];
+---
+
+<section class="py-16 bg-white">
+  <div class="text-center my-13">
+        <h2 class="font-bold text-3xl italic">CONFIAN<span class="text-[#0081DD]"> <br>EN NOSOTROS</span></h2>
+    </div>
+
+  <div class="clientes-marquesina overflow-hidden
+              mask-[linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]
+              [-webkit-mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
+    <div class="clientes-track flex w-max gap-12 pr-12">
+      {fila.map((logo) => (
+        <div class="w-40 h-20 shrink-0 flex items-center justify-center">
+          <Image
+            src={logo.src}
+            alt={`Logo de ${logo.nombre}`}
+            class="max-h-full max-w-full w-auto object-contain
+                   grayscale opacity-60 transition duration-300
+                   hover:grayscale-0 hover:opacity-100"
+          />
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  /* La animación vive aquí: no depende de global.css */
+  .clientes-track {
+    animation: clientes-scroll 30s linear infinite;
+  }
+  .clientes-marquesina:hover .clientes-track {
+    animation-play-state: paused;
+  }
+  @keyframes clientes-scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+</style>
