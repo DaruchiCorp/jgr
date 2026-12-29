@@ -1,0 +1,29 @@
+---
+import { Image } from "astro:assets";
+import QR from "../../assets/images/QR.webp";
+import logo from "../../assets/images/logoColor.png"
+
+---
+<footer class="bg-[#D1D1D1] flex flex-col items-center gap-8 px-6 py-8 md:flex-row md:justify-around md:items-start">
+    <div class="flex flex-col  gap-3 items-center ">
+        <h3 class="font-bold text-[#0081DD] text-xl">Explora</h3>
+        <a href="" class="text-[#0081DD]">Sobre Nosotros</a>
+        <a href="" class="text-[#0081DD]">Servicios</a>
+        <a href="" class="text-[#0081DD]">Clientes</a>
+        <a href="" class="text-[#0081DD]">Galeria</a>
+    </div>
+
+    <div class="flex flex-col gap-3 items-centerA">
+        <h3 class="font-bold text-[#0081DD] text-xl">Contáctanos</h3>
+        <a href="" class="text-[#0081DD]">(01) 2000 559</a>
+        <a href="" class="text-[#0081DD]">949 805 029</a>
+        <a href="" class="text-[#0081DD]">proyectos@jgr.pe</a>
+        
+        <Image src={QR} alt="" class="w-32 h-auto"/>
+    </div>
+    
+    <div>
+        <Image src={logo} alt="" class="w-40 md:w-62.5 h-auto"/>
+    </div>
+
+</footer>
