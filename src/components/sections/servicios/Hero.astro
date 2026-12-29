@@ -5,25 +5,21 @@ import ButtonArrow from "../../ui/ButtonArrow.astro";
 
 ---
 
-<section class=""> 
-    <Image src={techo} alt="" class="w-full h-full object-cover [clip-path:polygon(12%_0,100%_0,100%_100%,0_100%)]"/>
+<section class="grid lg:grid-cols-2 lg:min-h-150">
+    <Image src={techo} alt="Cobertura TR4 roja instalada por JGR en Lima"
+           class="w-full h-full object-cover lg:order-2 lg:[clip-path:polygon(12%_0,100%_0,100%_100%,0_100%)]"/>
 
-    <div class="flex flex-col gap-4 m-6">
-        <h3 class="text-jgr-blue font-black text-sm text-center">Coberturas metálicas · Servicio en Lima</h3>
+    <div class="flex flex-col justify-center gap-4 m-6 lg:order-1 lg:m-16">
+        <p class="text-jgr-blue font-black text-sm text-center lg:text-left">Coberturas metálicas · Servicio en Lima</p>
 
-        <h1 class="font-black text-3xl">Instalación de Techos y Coberturas Metálicas <span class="text-jgr-blue">TR4 en Lima</span></h1>
+        <h1 class="font-black text-3xl lg:text-5xl">Instalación de Techos y Coberturas Metálicas <span class="text-jgr-blue">TR4 en Lima</span></h1>
 
-        <h3 class="text-gray-700">Protección y funcionabilidad para la infraestructura de tu empresa</h3>
+        <h2 class="text-gray-700">Protección y funcionalidad para la infraestructura de tu empresa</h2>
 
         <p class="text-gray-500">En JGR ejecutamos servicios de suministro, instalación y renovación de coberturas metálicas TR4 para instalaciones industriales, comerciales y corporativas. Evaluamos el estado del techo, las fijaciones, los encuentros y el drenaje para proponer una solución acorde con cada proyecto.</p>
 
-        <div class="mx-auto">
-            <ButtonArrow 
-            href=""
-            texto="SOLICITAR COTIZACIÓN"
-            class="mx-auto"
-            />
-
+        <div class="mx-auto lg:mx-0">
+            <ButtonArrow href="#cotizacion" texto="SOLICITAR COTIZACIÓN" />
         </div>
     </div>
 </section>

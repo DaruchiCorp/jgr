@@ -1,0 +1,55 @@
+---
+import Image from "astro/components/Image.astro";
+
+const cards = [
+    {   
+        src:"",
+        numero:"01 · ANTES",
+        titulo:"Cobertura existente",
+        texto:"Inspección y retiro de la cubierta anterior."
+    },
+    {
+        src:"",
+        numero:"02 · PREPARACIÓN",
+        titulo:"Preparación del material",
+        texto:"Habilitación de planchas y retiro de elementos."
+    },
+    {
+        src:"",
+        numero:"03 · DURANTE",
+        titulo:"Estructura de soporte",
+        texto:"Revisión y armado de la estructura para la cobertura."
+    },
+    {
+        src:"",
+        numero:"04 · DURANTE",
+        titulo:"Instalación de planchas TR4",
+        texto:"Colocación y fijación de las planchas metálicas."
+    },
+    {
+        src:"",
+        numero:"05 · DESPUÉS",
+        titulo:"Cubierta renovada",
+        texto:"Cobertura TR4 instalada con canaleta y sellado".
+    },
+]
+---
+<section>
+    <div>
+        <h3>Experiencia de Campo</h3>
+        <h2>Un proyecto real <span>ejecutado por JGR</span></h2>
+        <p>
+            Renovación de la cobertura de una sala multipropósito en Miraflores, Lima (octubre de 2026): retiro de la cobertura anterior, colocación de planchas TR4, reemplazo de canaleta por PVC de 4 pulgadas y sellado complementario con cinta butílica.
+        </p>
+    </div>
+    <div>
+        {cards.map((c) => (
+            <div>
+                <Image src={c.src} alt=""/>
+                <h3>{c.numero}</h3>
+                <h2>{c.titulo}</h2>
+                <p>{c.texto}</p>
+            </div>
+        ))}
+    </div>
+</section>
