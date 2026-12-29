@@ -1,29 +1,76 @@
 ---
 import { Image } from "astro:assets";
 import QR from "../../assets/images/QR.webp";
-import logo from "../../assets/images/logoColor.png"
+import logo from "../../assets/images/logoColor.png";
 
+const explora = [
+  { texto: "Sobre nosotros", href: "/sobre-nosotros/" },
+  { texto: "Servicios", href: "/servicios-generales/" },
+  { texto: "Clientes", href: "/clientes/" },
+  { texto: "Galería", href: "/galeria-de-proyectos/" },
+];
+
+const anio = new Date().getFullYear();
 ---
-<footer class="bg-[#D1D1D1] flex flex-col items-center gap-8 px-6 py-8 md:flex-row md:justify-around md:items-start">
-    <div class="flex flex-col  gap-3 items-center ">
-        <h3 class="font-bold text-[#0081DD] text-xl">Explora</h3>
-        <a href="" class="text-[#0081DD]">Sobre Nosotros</a>
-        <a href="" class="text-[#0081DD]">Servicios</a>
-        <a href="" class="text-[#0081DD]">Clientes</a>
-        <a href="" class="text-[#0081DD]">Galeria</a>
+
+<footer class="bg-[#D1D1D1]">
+  <!-- Contenido principal -->
+  <div class="max-w-275 mx-auto px-6 py-12 grid gap-10 text-center md:grid-cols-3 md:text-left">
+    <!-- Explora -->
+    <div class="flex flex-col gap-3 items-center md:items-start">
+      <h3 class="font-bold text-jgr-blue text-xl">Explora</h3>
+      {explora.map((l) => (
+        <a href={l.href} class="text-jgr-blue hover:underline">
+          {l.texto}
+        </a>
+      ))}
     </div>
 
-    <div class="flex flex-col gap-3 items-centerA">
-        <h3 class="font-bold text-[#0081DD] text-xl">Contáctanos</h3>
-        <a href="" class="text-[#0081DD]">(01) 2000 559</a>
-        <a href="" class="text-[#0081DD]">949 805 029</a>
-        <a href="" class="text-[#0081DD]">proyectos@jgr.pe</a>
-        
-        <Image src={QR} alt="" class="w-32 h-auto"/>
-    </div>
-    
-    <div>
-        <Image src={logo} alt="" class="w-40 md:w-62.5 h-auto"/>
+    <!-- Contáctanos -->
+    <div class="flex flex-col gap-3 items-center md:items-start">
+      <h3 class="font-bold text-jgr-blue text-xl">Contáctanos</h3>
+      <a href="tel:+5112000559" class="text-jgr-blue hover:underline">
+        (01) 2000 559
+      </a>
+      <a
+        href="https://wa.me/51949805029"
+        target="_blank"
+        rel="noopener"
+        class="text-jgr-blue hover:underline"
+      >
+        949 805 029
+      </a>
+      <a href="mailto:proyectos@jgr.pe" class="text-jgr-blue hover:underline">
+        proyectos@jgr.pe
+      </a>
+      <Image
+        src={QR}
+        alt="Código QR para escribir a JGR por WhatsApp"
+        class="w-32 h-auto mt-2"
+      />
     </div>
 
+    <!-- Logo -->
+    <div class="flex justify-center md:justify-end md:items-start">
+      <Image src={logo} alt="JGR Perú" class="w-40 md:w-56 h-auto" />
+    </div>
+  </div>
+
+  <!-- Franja final -->
+  <div class="border-t border-black/10">
+    <div
+      class="max-w-275 mx-auto px-6 py-5 flex flex-col gap-2 text-sm text-gray-600 text-center
+                md:flex-row md:justify-between md:text-left"
+    >
+      <p>© {anio} JGR Perú. Todos los derechos reservados.</p>
+      <div class="flex gap-4 justify-center">
+        <a href="/politica-de-privacidad/" class="hover:text-jgr-blue">
+          Política de privacidad
+        </a>
+        <a href="/politica-de-cookies/" class="hover:text-jgr-blue">
+          Cookies
+        </a>
+      </div>
+    </div>
+  </div>
 </footer>

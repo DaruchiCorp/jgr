@@ -1,34 +1,94 @@
 ---
 import { Image } from "astro:assets";
-import logo from "../../assets/images/logoColor.png"
+import logo from "../../assets/images/logoColor.png";
+import BurgerIcon from "../ui/BurgerIcon.astro";
+import CloseIcon from "../ui/CloseIcon.astro";
 
 const links = [
-    {texto: 'Sobre Nosotros', href: '/sobre-nosotros'},
-    {texto: 'Servicios', href: '/servicios'},
-    {texto: 'Clientes', href: '/clientes'},
-    {texto: 'Galeria de Proyectos', href: '/galeria-de-proyectos'}
-];  
-
-
-
+  { texto: "Sobre Nosotros", href: "/sobre-nosotros" },
+  { texto: "Servicios", href: "/servicios" },
+  { texto: "Clientes", href: "/clientes" },
+  { texto: "Galeria de Proyectos", href: "/galeria-de-proyectos" },
+];
 ---
 
 <header class="shadow-sm sticky top-0 z-50 bg-white">
-    <div class="flex justify-between max-w-6xl mx-auto px-6 ">
-        <div>
-            <Image src={logo} alt="" class="w-32"/>
-        </div>
-        <nav class="hidden lg:flex gap-16 items-center">
-            {links.map((l) => (
-                <a href="{l.href" class="text-[#1A1A1A] font-medium hover:text-[#0081DD] transition duration-300 ">
-                    {l.texto}
-                </a>
-            ))}           
-        </nav>
-
-        <a href="" class="self-center flex items-center bg-[#0081DD] text-white px-6 py-2 rounded-3xl hover:-translate-y-0.5">
-            Contactanos
-        </a>
-
+  <div class="flex justify-between max-w-6xl mx-auto px-6">
+    <div>
+      <a href="">
+        <Image src={logo} alt="" class="w-32" />
+      </a>
     </div>
+    <nav class="hidden lg:flex gap-16 items-center">
+      {links.map((l) => (
+        <a
+          href={l.href}
+          class="text-[#1A1A1A] font-medium hover:text-jgr-blue transition duration-300"
+        >
+          {l.texto}
+        </a>
+      ))}
+
+      <a
+        href=""
+        class="hidden self-center lg:flex items-center bg-jgr-blue text-white px-6 py-2 rounded-3xl hover:-translate-y-0.5"
+      >
+        Contactanos
+      </a>
+    </nav>
+
+    <button
+      id="btn-menu"
+      class="lg:hidden text-jgr-blue"
+      aria-label="Abrir menú"
+      aria-expanded="false"
+    >
+      <BurgerIcon class="w-8 h-8" />
+    </button>
+  </div>
+
+  <nav id="menu-movil" class="flex justify-between -translate-x-full transition duration-300 p-6 bg-white items-start fixed gap-6  w-[80%] h-full shadow-2xl top-0 left-0 lg:hidden ">
+    
+    <div class="flex flex-col gap-12 pt-12">
+      {links.map((l) => (
+        <a
+          href={l.href}
+          class="text-[#1A1A1A] font-medium hover:text-jgr-blue transition duration-300"
+        >
+          {l.texto}
+        </a>
+      ))}
+
+      <a
+        href=""
+        class="lg:flex  text-center bg-jgr-blue text-white px-6 py-2 rounded-3xl hover:-translate-y-0.5"
+      >
+        Contactanos
+      </a>
+    </div>
+
+    <button
+      id="btn-close"
+      class="lg:hidden  text-jgr-blue"
+      aria-label="Abrir menú"
+      aria-expanded="false"
+    >
+      <CloseIcon class="w-8 h-8" />
+    </button>
+  </nav>
 </header>
+<script>
+  const btn = document.getElementById("btn-menu");
+  const menu = document.getElementById("menu-movil");
+  const close = document.getElementById("btn-close");
+
+  btn?.addEventListener("click", () => {
+    menu?.classList.remove("-translate-x-full");
+  });
+
+  close?.addEventListener("click", ()=> {
+    menu?.classList.add("-translate-x-full");
+  })
+
+
+</script>

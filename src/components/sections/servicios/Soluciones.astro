@@ -1,0 +1,63 @@
+---
+import ButtonArrow from "../../ui/ButtonArrow.astro";
+
+const cards = [
+    {
+        numero: 1,
+        titulos: "Instalación de coberturas TR4",
+        texto: "Colocación de planchas sobre una estructura evaluada previamente."
+    },
+    {
+        numero: 2,
+        titulos: "Cambio de techos deteriorados",
+        texto: "Retiro de la cobertura existente y renovacion con TR4."
+    },
+    {
+        numero: 3,
+        titulos: "Canaletas y sellado",
+        texto: "Canaletas, bajantes y sellado de juntas y encuentros."
+    },
+    {
+        numero: 4,
+        titulos: "Revisión y mantenimiento",
+        texto: "Inspección de fijaciones, traslapes y drenaje con correciones"
+    },
+]
+---
+
+<section class="p-6 bg-[#F1F1F1] ">
+    <h2 class="text-2xl text-center my-15">Soluciones de <span class="font-bold text-jgr-blue">coberturas TR4</span> para tu empresa</h2>
+    
+    
+    <div class="lg:max-w-6xl lg:mx-auto">
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            {cards.map((c) => (
+                <div class="flex flex-col gap-3 bg-white p-6 rounded-2xl">
+            <span class="text-jgr-blue font-bold bg-blue-100 self-start py-2 px-3 rounded-xl">{c.numero}</span>
+            <div>
+                <h3 class="font-black">{c.titulos}</h3>
+                <p class="text-sm text-gray-500">{c.texto}</p>
+            </div>
+        </div>                
+    ))}
+    </div>
+    
+    <div class="lg:flex gap-9">
+        <div class="mt-9 flex flex-wrap  items-center gap-3">
+            <p class="">Atendemos:</p>
+            <p class="text-xs px-3 py-2 bg-white rounded-4xl border border-gray-300">Plantas industriales</p>
+            <p class="text-xs px-3 py-2 bg-white rounded-4xl border border-gray-300">Almacenes y logística</p>
+            <p class="text-xs px-3 py-2 bg-white rounded-4xl border border-gray-300">Locales comerciales</p>
+            <p class="text-xs px-3 py-2 bg-white rounded-4xl border border-gray-300">Oficinas y edificios</p>
+            
+        </div>
+        
+        <ButtonArrow 
+        href=""
+        texto="SOLICITAR COTIZACIÓN"
+        />
+    </div>
+</div>
+    
+</section>

@@ -6,6 +6,8 @@
   --animate-marquee-left: marquee-left 26s linear infinite;
   --animate-marquee-right: marquee-right 26s linear infinite;
 
+  --color-jgr-blue: #0081DD;
+
   @keyframes marquee-left {
     from { transform: translateX(0); }
     to   { transform: translateX(-50%); }
