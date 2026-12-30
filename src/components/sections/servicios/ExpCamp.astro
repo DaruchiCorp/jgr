@@ -1,55 +1,107 @@
 ---
-import Image from "astro/components/Image.astro";
+import { Image } from "astro:assets";
+
+import despues_tr41 from "../../../assets/images/despues_tr4(1).webp";
+
+import durante_estructura from "../../../assets/images/durante_estructura.webp";
+
+import durante_instalacion_tr4 from "../../../assets/images/durante_instalacion_tr41.webp";
+
+import durante_preparacion from "../../../assets/images/durante_preparacion.webp";
+
+import durante_trabajos from "../../../assets/images/durante_trabajos.webp";
+import CheckIcon from "../../ui/CheckIcon.astro";
 
 const cards = [
-    {   
-        src:"",
-        numero:"01 · ANTES",
-        titulo:"Cobertura existente",
-        texto:"Inspección y retiro de la cubierta anterior."
-    },
-    {
-        src:"",
-        numero:"02 · PREPARACIÓN",
-        titulo:"Preparación del material",
-        texto:"Habilitación de planchas y retiro de elementos."
-    },
-    {
-        src:"",
-        numero:"03 · DURANTE",
-        titulo:"Estructura de soporte",
-        texto:"Revisión y armado de la estructura para la cobertura."
-    },
-    {
-        src:"",
-        numero:"04 · DURANTE",
-        titulo:"Instalación de planchas TR4",
-        texto:"Colocación y fijación de las planchas metálicas."
-    },
-    {
-        src:"",
-        numero:"05 · DESPUÉS",
-        titulo:"Cubierta renovada",
-        texto:"Cobertura TR4 instalada con canaleta y sellado".
-    },
-]
+  {
+    src: durante_trabajos,
+    numero: "01 · ANTES",
+    titulo: "Cobertura existente",
+    texto: "Inspección y retiro de la cubierta anterior.",
+  },
+  {
+    src: durante_preparacion,
+    numero: "02 · PREPARACIÓN",
+    titulo: "Preparación del material",
+    texto: "Habilitación de planchas y retiro de elementos.",
+  },
+  {
+    src: durante_estructura,
+    numero: "03 · DURANTE",
+    titulo: "Estructura de soporte",
+    texto: "Revisión y armado de la estructura para la cobertura.",
+  },
+  {
+    src: despues_tr41,
+    numero: "04 · DURANTE",
+    titulo: "Instalación de planchas TR4",
+    texto: "Colocación y fijación de las planchas metálicas.",
+  },
+  {
+    src: durante_instalacion_tr4,
+    numero: "05 · DESPUÉS",
+    titulo: "Cubierta renovada",
+    texto: "Cobertura TR4 instalada con canaleta y sellado.",
+  },
+];
 ---
-<section>
-    <div>
-        <h3>Experiencia de Campo</h3>
-        <h2>Un proyecto real <span>ejecutado por JGR</span></h2>
-        <p>
-            Renovación de la cobertura de una sala multipropósito en Miraflores, Lima (octubre de 2026): retiro de la cobertura anterior, colocación de planchas TR4, reemplazo de canaleta por PVC de 4 pulgadas y sellado complementario con cinta butílica.
+
+<section class="bg-black px-6 lg:px-32 pb-12">
+  <div class="flex flex-col lg:grid lg:grid-cols-2 gap-4 py-5 pt-12 lg:items-center">
+    <div class="lg:py-12">
+        <h3 class="text-white text-sm lg:text-xl">Experiencia de Campo</h3>
+        <h2 class="text-white font-bold text-2xl lg:text-3xl">
+        Un proyecto real <span class="text-jgr-blue">ejecutado por JGR</span>
+        </h2>
+    </div>
+    <p class="text-white text-sm lg:text-lg">
+      Renovación de la cobertura de una sala multipropósito en Miraflores, Lima
+      (octubre de 2026): retiro de la cobertura anterior, colocación de planchas
+      TR4, reemplazo de canaleta por PVC de 4 pulgadas y sellado complementario
+      con cinta butílica.
+    </p>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6">
+  {cards.map((c, index) => (
+    <div
+      class:list={[
+        "rounded-2xl overflow-hidden bg-[#1e1e1e] flex flex-col",
+        // En pantallas grandes (lg): los primeros 3 ocupan 2 columnas (3x2=6),
+        // y los últimos 2 ocupan 3 columnas cada uno (2x3=6) para llenar la fila
+        index < 3 ? "lg:col-span-2" : "lg:col-span-3"
+      ]}
+    >
+      {/* Imagen con altura fija y recorte proporcional */}
+      <Image
+        src={c.src}
+        alt={c.titulo || ""}
+        class="w-full h-64 object-cover"
+      />
+
+      {/* Contenido de texto con borde superior sutil */}
+      <div class="p-6 border-t border-white/10 flex-1">
+        <span class="text-xs font-bold uppercase tracking-wider text-sky-400">
+          {c.numero}
+        </span>
+        <h2 class="text-lg font-bold text-white mt-2">
+          {c.titulo}
+        </h2>
+        <p class="text-sm text-gray-400 mt-1">
+          {c.texto}
         </p>
+      </div>
     </div>
-    <div>
-        {cards.map((c) => (
-            <div>
-                <Image src={c.src} alt=""/>
-                <h3>{c.numero}</h3>
-                <h2>{c.titulo}</h2>
-                <p>{c.texto}</p>
-            </div>
-        ))}
-    </div>
+  ))}
+</div>
+<div class="flex gap-4 px-5 py-7 mt-8 bg-[#1e1e1e] rounded-xl ">
+    
+    <p class="text-jgr-blue">
+        <CheckIcon />
+    </p>
+    <p class="text-white text-sm">
+        <span class="font-bold">Intervención documentada.</span>El informe técnico registra una inspección visual final de los componentes intervenidos. No se presenta como prueba de estanqueidad ni como certificación estructural.
+        
+    </p>
+</div>
+
 </section>
